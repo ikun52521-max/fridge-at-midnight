@@ -4,7 +4,7 @@
 from pathlib import Path
 
 LINE = (
-    "I open the fridge at midnight for water, then get caught by its light "
+    "I open the fridge at midnight for water, then get caught in its light "
     "eating cold noodles with my fingers like a raccoon that has learned "
     "shame but not forks."
 )
@@ -21,6 +21,11 @@ def validate(line: str) -> str:
     # One sentence: no sentence-ending punctuation before the final mark.
     if any(mark in text[:-1] for mark in ".!?"):
         raise ValueError("entry must be a single sentence")
+    # Stay on topic: the sentence must name both the fridge and midnight.
+    lowered = text.lower()
+    for word in ("fridge", "midnight"):
+        if word not in lowered:
+            raise ValueError(f"entry must mention {word!r}")
     return text
 
 
